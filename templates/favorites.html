@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<div class="header">❤️ Favorites</div>
+
+{% for f in favs %}
+<div class="card">
+
+<img src="{{f[2]}}">
+
+<div class="track-info">
+<p>{{f[0]}}</p>
+<p>{{f[1]}}</p>
+</div>
+
+<button onclick="play('{{f[3]}}')">▶</button>
+
+</div>
+{% endfor %}
+
+<a href="/">← Back</a>
+
+</div>
+
+<script>
+let audio=null
+function play(u){
+ if(audio) audio.pause()
+ audio=new Audio(u)
+ audio.play()
+}
+</script>
+
+</body>
+</html>

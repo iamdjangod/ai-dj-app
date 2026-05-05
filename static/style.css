@@ -1,0 +1,112 @@
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body {
+  background: linear-gradient(180deg,#0f0f0f,#000);
+  color:#fff;
+  padding:15px;
+}
+
+.container {
+  max-width:500px;
+  margin:auto;
+}
+
+/* HEADER */
+.header {
+  font-size:22px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+/* FORM */
+input {
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#1c1c1c;
+  color:#fff;
+}
+
+button {
+  background:#ff3c78;
+  border:none;
+  color:white;
+  padding:10px;
+  border-radius:10px;
+  margin-top:10px;
+  cursor:pointer;
+}
+
+/* NAV LINKS */
+.nav {
+  display:flex;
+  justify-content:space-between;
+  margin-top:10px;
+}
+
+.nav a {
+  color:#ff3c78;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* CARD */
+.card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(10px);
+  padding:12px;
+  border-radius:15px;
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+}
+
+/* TRACK */
+.card img {
+  width:55px;
+  height:55px;
+  border-radius:10px;
+  margin-right:10px;
+}
+
+.track-info {
+  flex:1;
+}
+
+.track-info p:first-child {
+  font-size:14px;
+  font-weight:bold;
+}
+
+.track-info p:last-child {
+  font-size:12px;
+  color:#aaa;
+}
+
+/* MINI PLAYER */
+#miniPlayer {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#111;
+  padding:10px;
+  border-top:1px solid #333;
+}
+
+#progressBar {
+  width:100%;
+}
+
+/* SMALL BUTTONS */
+.small-btn {
+  padding:6px 8px;
+  margin-left:5px;
+}

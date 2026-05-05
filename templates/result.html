@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>DJ Result</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<div class="header">🔥 Your DJ Mix</div>
+
+{% for t in tracks %}
+<div class="card">
+
+<img src="{{t.image}}">
+
+<div class="track-info">
+<p>{{t.name}}</p>
+<p>{{t.artist}}</p>
+</div>
+
+<button class="small-btn" onclick="playTrack({{loop.index0}})">▶</button>
+<button class="small-btn" onclick='saveFav({{t|tojson}})'>❤️</button>
+
+</div>
+{% endfor %}
+
+{% if playlist_url %}
+<a href="{{playlist_url}}" target="_blank">🎧 Open Spotify Playlist</a>
+{% endif %}
+
+</div>
+
+<!-- MINI PLAYER -->
+<div id="miniPlayer" style="display:none">
+
+<div style="display:flex; align-items:center;">
+<img id="playerImg" width="40" style="border-radius:8px; margin-right:10px;">
+
+<div style="flex:1;">
+<p id="playerTitle"></p>
+<p id="playerArtist" style="font-size:12px;color:gray;"></p>
+</div>
+
+<button onclick="prevTrack()">⏮</button>
+<button onclick="togglePlay()">⏯</button>
+<button onclick="nextTrack()">⏭</button>
+
+</div>
+
+<input type="range" id="progressBar">
+
+<div style="text-align:center; margin-top:5px;">
+<button onclick="toggleShuffle()">🔀</button>
+<button onclick="toggleRepeat()">🔁</button>
+</div>
+
+</div>
+
+<script>
+const tracks = {{tracks|tojson}}
+
+let audio=null
+let index=0
+let playing=false
+let shuffle=false
+let repeat=false
+
+function playTrack(i){
+ let t=tracks[i]
+ if(!t.preview) return nextTrack()
+
+ if(audio) audio.pause()
+ audio=new Audio(t.preview)
+ audio.play()
+
+ index=i
+ playing=true
+
+ document.getElementById("miniPlayer").style.display="block"
+ document.getElementById("playerImg").src=t.image
+ document.getElementById("playerTitle").innerText=t.name
+ document.getElementById("playerArtist").innerText=t.artist
+
+ audio.onended=nextTrack
+}
+
+function togglePlay(){
+ if(!audio) return
+ if(playing){audio.pause()}else{audio.play()}
+ playing=!playing
+}
+
+function nextTrack(){
+ if(repeat) return playTrack(index)
+ index=shuffle?Math.floor(Math.random()*tracks.length):(index+1)%tracks.length
+ playTrack(index)
+}
+
+function prevTrack(){
+ index=(index-1+tracks.length)%tracks.length
+ playTrack(index)
+}
+
+function toggleShuffle(){shuffle=!shuffle;alert("Shuffle "+(shuffle?"ON":"OFF"))}
+function toggleRepeat(){repeat=!repeat;alert("Repeat "+(repeat?"ON":"OFF"))}
+
+setInterval(()=>{
+ if(audio && audio.duration){
+  document.getElementById("progressBar").value=(audio.currentTime/audio.duration)*100
+ }
+},500)
+
+document.getElementById("progressBar").addEventListener("input",e=>{
+ if(audio && audio.duration){
+  audio.currentTime=(e.target.value/100)*audio.duration
+ }
+})
+
+function saveFav(t){
+ fetch("/favorite",{
+  method:"POST",
+  headers:{"Content-Type":"application/json"},
+  body:JSON.stringify(t)
+ })
+}
+</script>
+
+</body>
+</html>

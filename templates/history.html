@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<div class="header">📜 History</div>
+
+{% for h in data %}
+<div class="card">
+<p>{{h[1]}} / {{h[2]}}</p>
+</div>
+{% endfor %}
+
+<a href="/">← Back</a>
+
+</div>
+
+</body>
+</html>

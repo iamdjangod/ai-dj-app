@@ -1,0 +1,4 @@
+flask
+openai==1.39.0
+spotipy
+python-dotenv
